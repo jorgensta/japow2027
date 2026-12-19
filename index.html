@@ -382,6 +382,7 @@ tr.rec td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
       <button class="tab" role="tab" type="button" data-view="reise">Leiebil</button>
       <button class="tab" role="tab" type="button" data-view="innenlands">Innenlandsfly</button>
       <button class="tab" role="tab" type="button" data-view="bagasje">Bagasje</button>
+      <button class="tab" role="tab" type="button" data-view="pakkeliste">Pakkeliste</button>
       <button class="tab" role="tab" type="button" data-view="steder">Steder og funfacts</button>
     </nav>
   </div>
@@ -845,6 +846,15 @@ tr.rec td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   <p class="muted" style="font-size:12.5px">Kilder: <a href="https://www.kuronekoyamato.co.jp/ytc/info/pdf/info_250501_1_1.pdf" target="_blank" rel="noopener">Yamato, prisliste fra 1.10.2025 (PDF)</a> · <a href="https://www.kuronekoyamato.co.jp/ytc/customer/send/services/ski/" target="_blank" rel="noopener">Yamato Ski TA-Q-BIN</a> · <a href="https://www.jalabc.com/airport_counter_service/baggage_storage.html" target="_blank" rel="noopener">JAL ABC oppbevaring</a> · <a href="https://www.narita-airport.jp/en/service/delivery/locker" target="_blank" rel="noopener">Narita, skap</a> · <a href="https://www.yamato-hd.co.jp/important/pdf/important_20240920_1_1.pdf" target="_blank" rel="noopener">Yamatos prisliste for Ski TA-Q-BIN (PDF)</a> · <a href="https://www.lnews.jp/2024/09/q0920301.html" target="_blank" rel="noopener">LNEWS om endringene i 2024</a> · <a href="https://www.narita-airport.jp/en/service/delivery/baggage/" target="_blank" rel="noopener">Narita Airport: Baggage Delivery</a></p>
 </section>
 
+<!-- ================= PAKKELISTE ================= -->
+<section class="view" id="v-pakkeliste" aria-label="Pakkeliste" hidden>
+  <div>
+    <div class="sec-h"><h2>Pakkeliste</h2><span class="aside">Hakene lagres bare på din enhet</span></div>
+    <p class="tipline">Skibagen sendes med Yamato fra Narita til Furano. Flytt skisko og skitøy over i den før den sendes, se <a href="#bagasje" data-goto="bagasje">Bagasje</a>.</p>
+  </div>
+  <div class="grid-3" style="align-items:start" id="pack"></div>
+</section>
+
 <!-- ================= STEDER ================= -->
 <section class="view" id="v-steder" aria-label="Steder og funfacts" hidden>
   <div class="sec-h"><h2>Steder og funfacts</h2><span class="aside">豆知識 · mame-chishiki: småkunnskap</span></div>
@@ -1005,7 +1015,6 @@ todo:[
   {id:"sumo",what:"Sumobilletter til Hatsu Basho (17. eller 18. jan)",when:"5. des 02:00",hot:1,sub:"Salget åpner kl. 10:00 japansk tid på sumo.pia.jp. Turneringen i 2026 ble utsolgt."},
   {id:"nikka",what:"Nikka Yoichi-omvisning 22. jan (valgfritt)",when:"25. des",sub:"Bookingen åpner 4 uker før. Omvisningen er bare på japansk."},
   {id:"sky",what:"Shibuya Sky 16. jan kl. 20:00",when:"2. jan",sub:"Billettene legges ut 14 dager før."},
-  {id:"teamlab",what:"teamLab Planets (valgfritt, 18. jan kveld)",when:"Des–jan",sub:"Det selges ikke billetter på stedet, så book 1–3 uker før."},
   {id:"ins",what:"Reiseforsikring: ski utenfor løype og egenandel på leiebil",when:"Før avreise",sub:"Sjekk at offpist og egenandel på leiebilen er dekket."},
   {id:"vjw",what:"Visit Japan Web: QR-kode for innreise og toll",when:"Uka før",sub:"Sparer tid i køen på Narita."}
 ],
@@ -1050,12 +1059,14 @@ days:[
  book:"Shibuya Sky: billettene legges ut 14 dager før, altså 2. januar.",
  fact:"Opptil ca. 3 000 mennesker krysser Scramble på én grønn fase. Hundestatuen Hachikō var selv til stede da statuen ble avduket i 1934."},
 
-{date:"2027-01-17",base:"tokyo",title:"Asakusa, Senso-ji og Skytree",place:"Asakusa · Sumida",sleep:"<a href='https://maps.app.goo.gl/wnUPa3JKz82dDyAF6' target='_blank' rel='noopener'>Comfort Hotel ERA Tokyo Higashi Kanda</a>",wx:"10° / 1°",
- intro:"Gamle Tokyo og den nye skylinen på én dag. Sumoturneringen går rett over elva.",
+{date:"2027-01-17",base:"tokyo",title:"Asakusa, teamLab og Skytree",place:"Asakusa · Toyosu · Sumida",sleep:"<a href='https://maps.app.goo.gl/wnUPa3JKz82dDyAF6' target='_blank' rel='noopener'>Comfort Hotel ERA Tokyo Higashi Kanda</a>",wx:"10° / 1°",
+ intro:"Tidlig morgen i Asakusa, teamLab Planets kl. 11 og Skytree på ettermiddagen. Sumoturneringen går rett over elva.",
  items:[
-  {t:"09:00",w:"Asakusa",n:"Kaminarimon-porten og gatematen på Nakamise-dori: melon pan, ningyo-yaki og matcha-is."},
-  {t:"10:00",w:"Senso-ji",n:"Tokyos eldste tempel. Trekk en omikuji (lykkelapp) for 100 yen, og knyt den fast hvis spådommen er dårlig."},
-  {t:"14:00",w:"Tokyo Skytree",n:"Utsiktsdekk på 350 og 450 m. Er det klart vær, ser dere Fuji mot vest."},
+  {t:"08:30",w:"Senso-ji",n:"Tokyos eldste tempel, og roligst før kl. 9. Gå inn gjennom Kaminarimon-porten. Trekk en omikuji (lykkelapp) for 100 yen, og knyt den fast hvis spådommen er dårlig."},
+  {t:"09:15",w:"Asakusa",n:"Gatematen på Nakamise-dori: melon pan, ningyo-yaki og matcha-is. Bodene åpner utover morgenen."},
+  {t:"10:00",w:"Asakusa → Toyosu",n:"Ca. 40 min. Ginza-linja til Ginza, gå over til Ginza-itchome og ta Yurakucho-linja til Toyosu. Derfra er det 10 min å gå."},
+  {t:"11:00",w:"teamLab Planets (Toyosu)",n:"Booket for alle fire. Vær der 10:45: kommer dere for sent, slipper dere ikke inn, og billettene kan ikke endres. Dere går barfot i knehøyt vann, og runden tar ca. 2 timer. Ta med pass. Billettene ligger i Jørgens e-post og Headout-app, fordelt på to bookinger (3 + 1)."},
+  {t:"14:00",w:"Tokyo Skytree",n:"Ca. 40 min med t-bane fra Toyosu. Spis lunsj i Tokyo Solamachi under tårnet. Utsiktsdekk på 350 og 450 m. Er det klart vær, ser dere Fuji mot vest."},
   {t:"15:45",w:"Sumo: Hatsu Basho på Ryōgoku Kokugikan",n:"Nyttårsturneringen går 10.–24. jan. De største bryterne går fra ca. 15:45 til 18:00, og Ryōgoku ligger 10 min fra Skytree.",opt:1},
   {t:"18:30",w:"Ginza og Tokyo stasjon om kvelden",n:"Flyttet fra 19. jan. Ginza er ca. 20 min unna med t-bane. Under Tokyo stasjon ligger Ramen Street, og den røde murbygningen fra 1914 er lyssatt om kvelden.",opt:1}
  ],
@@ -1070,10 +1081,9 @@ days:[
   {t:"11:00",w:"Harajuku",n:"Takeshita-dori, Cat Street og Omotesando. Crêpes er obligatorisk."},
   {t:"15:00",w:"Shinjuku",n:"Gratis utsikt fra rådhuset (Tocho), 202 m. Om kvelden: Omoide Yokocho (grillspyd) og Golden Gai (bitte små barer)."},
   {t:"18:30",w:"Projeksjonsshow på Tocho-bygget",n:"Guinness-rekord for verdens største projeksjon. Vises hver kveld.",opt:1},
-  {t:"19:30",w:"teamLab Planets (Toyosu)",n:"Flyttet fra 19. jan. Dere går barfot i knehøyt vann, og runden tar ca. 2 timer. Sjekk kveldsåpningen og book tid på forhånd.",opt:1},
   {t:"Kveld",w:"Pakk til Hokkaido",n:"Dere drar fra hotellet kl. 08:15 i morgen. Legg varmt tøy øverst i kofferten."}
  ],
- tip:"teamLab, Ginza og Tokyo stasjon lå på 19. jan, som nå er reisedag. Ginza og Tokyo stasjon passer søndag kveld etter Skytree, og teamLab kan tas i kveld i stedet for Shinjuku-kvelden.",
+ tip:"Ginza og Tokyo stasjon lå på 19. jan, som nå er reisedag, og er flyttet til søndag kveld etter Skytree. teamLab Planets er booket søndag kl. 11.",
  fact:"Skogen rundt Meiji Jingu er menneskeskapt: ca. 100 000 trær av 365 arter ble gitt fra hele Japan og plantet av 110 000 frivillige i 1920. Shinjuku er verdens travleste stasjon, med 2,7 mill. reisende om dagen."},
 
 {date:"2027-01-19",base:"furano",move:1,seg:"Reise",title:"Til Hokkaido",place:"Haneda → Chitose → Furano",sleep:"<a href='https://maps.app.goo.gl/tJvPD35uXfmBsq886' target='_blank' rel='noopener'>Hotel Edel Warme</a>",wx:"−4° / −14° · mørkt 16:30",travel:"Fly 1 t 35 m + bil 2,5–3 t",
@@ -1213,13 +1223,13 @@ points:[
   {id:"a3",type:"airport",ll:[42.7752,141.6923],name:"New Chitose (CTS)",label:"New Chitose",kj:"新千歳",kind:"Flyplass · leiebil",info:"Leiebilskranker i 1F på innenlandsterminalen, og shuttlebuss på 10–15 min til kontorene. Ramen Dojo ligger i 3F. 26. jan flyr Torgeir til Narita 12:40 og de tre til Osaka 13:15.",b:"travel"},
   {id:"a4",type:"airport",ext:1,ll:[34.7855,135.4382],name:"Osaka Itami (ITM)",label:"Itami",kj:"伊丹",kind:"Flyplass · Jonas, Jørgen, Terje",info:"JAL3914 fra Chitose lander 15:20 den 26. jan.",b:"travel"},
   {id:"p1",type:"poi",ll:[35.6585,139.7022],name:"Shibuya Sky",kj:"渋谷スカイ",kind:"16. jan · 20:00",info:"Takterrasse på 229 m. Billettene legges ut 14 dager før.",minz:90,link:"dag-16",linkText:"Dag 16. jan",lx:8,ly:-6},
-  {id:"p2",type:"poi",ll:[35.7148,139.7967],name:"Senso-ji",kj:"浅草寺",kind:"17. jan · 10:00",info:"Tokyos eldste tempel (628/645).",minz:8,link:"dag-17",linkText:"Dag 17. jan",la:"end",lx:-8},
+  {id:"p2",type:"poi",ll:[35.7148,139.7967],name:"Senso-ji",kj:"浅草寺",kind:"17. jan · 08:30",info:"Tokyos eldste tempel (628/645).",minz:8,link:"dag-17",linkText:"Dag 17. jan",la:"end",lx:-8},
   {id:"p3",type:"poi",ll:[35.7101,139.8107],name:"Tokyo Skytree",label:"Skytree",kj:"スカイツリー",kind:"17. jan · 14:00",info:"634 m, verdens høyeste tårn.",minz:8,link:"dag-17",linkText:"Dag 17. jan"},
   {id:"p4",type:"poi",ll:[35.6969,139.7932],name:"Ryōgoku Kokugikan (sumo)",label:"Sumo · Ryōgoku",kj:"両国国技館",kind:"Valgfritt · Hatsu Basho 10.–24. jan",info:"Nyttårsturneringen i sumo. Billettsalget åpner 5. des.",minz:8,link:"dag-17",linkText:"Dag 17. jan",ly:12},
   {id:"p5",type:"poi",ll:[35.6764,139.6993],name:"Meiji Jingu",kj:"明治神宮",kind:"18. jan · 09:00",info:"Shinto-helligdom i en menneskeskapt skog på 70 ha.",minz:8,link:"dag-18",linkText:"Dag 18. jan",la:"end",lx:-8},
   {id:"p6",type:"poi",ll:[35.6717,139.7036],name:"Harajuku",kj:"原宿",kind:"18. jan · 11:00",info:"Takeshita-dori og Omotesando.",minz:14,link:"dag-18",linkText:"Dag 18. jan"},
   {id:"p7",type:"poi",ll:[35.6938,139.7034],name:"Shinjuku",kj:"新宿",kind:"18. jan · 15:00",info:"Verdens travleste stasjon, med Golden Gai og Omoide Yokocho.",minz:8,link:"dag-18",linkText:"Dag 18. jan"},
-  {id:"p8",type:"poi",ll:[35.6491,139.7898],name:"teamLab Planets",kj:"チームラボ",kind:"Valgfritt · 18. jan kveld",info:"Barfot i knehøyt vann. Book på forhånd.",minz:8,link:"dag-18",linkText:"Dag 18. jan"},
+  {id:"p8",type:"poi",ll:[35.6491,139.7898],name:"teamLab Planets",kj:"チームラボ",kind:"Booket · 17. jan · 11:00",info:"Barfot i knehøyt vann. Vær der 10:45, for sene får ikke komme inn.",minz:8,link:"dag-17",linkText:"Dag 17. jan"},
   {id:"p9",type:"poi",ll:[35.6717,139.7650],name:"Ginza",kj:"銀座",kind:"Valgfritt · 17. jan kveld",info:"Ginza betyr «sølvmynt».",minz:8,link:"dag-17",linkText:"Dag 17. jan",la:"end",lx:-8},
   {id:"p10",type:"poi",ll:[35.6812,139.7671],name:"Tokyo stasjon",kj:"東京駅",kind:"Valgfritt · 17. jan kveld",info:"Murbygning fra 1914, tegnet av Tatsuno Kingo. Ramen Street ligger under bakken.",minz:8,link:"dag-17",linkText:"Dag 17. jan"},
   {id:"p11",type:"poi",ll:[43.4930,142.6143],name:"Blue Pond",kj:"青い池",kind:"20. jan · kveld",info:"Lyssatt 17:00–21:00 i januar. Om vinteren er dammen frossen og snødekt.",minz:3,link:"dag-20",linkText:"Dag 20. jan",la:"end",lx:-8},
@@ -1240,6 +1250,12 @@ routes:[
   {type:"drive",label:"Otaru → New Chitose 26. jan (bil)",pts:[[43.19842,140.99472],[43.14,141.20],[43.05,141.45],[42.90,141.60],[42.7752,141.6923]]},
   {type:"flight",label:"Torgeir: ANA NH2152 New Chitose → Narita 26. jan",pts:[[42.7752,141.6923],[35.7720,140.3929]],bend:-.14},
   {type:"flight",ext:1,label:"JAL3914 New Chitose → Osaka Itami 26. jan",pts:[[42.7752,141.6923],[34.7855,135.4382]],bend:.14}
+],
+// pakkeliste: teksten er nøkkelen for haken; "?" på slutten = kanskje
+pack:[
+  {name:"Skibag",items:["Snowboard eller ski","Skibukse","Skijakke","Hjelm","Skibriller","Skredsøker","Skredpinne","Skredspade","Snowboard- eller skisko","Hansker eller votter","Ullundertøy","Buff","Varme sokker til skoene","Sekk til skredutstyret i bakken","Lue"]},
+  {name:"Hverdag",items:["Gensere","Bukser","T-skjorter","Sokker","Boksere","Sneakers","Vintersko","Regnjakke","Lett jakke (Patta/Arc)","Dunjakke til hverdags"]},
+  {name:"Diverse",items:["Ladere","Mobil","Kontanter?","Adapter til japansk stikkontakt (type A)","Pass","Lesestoff eller Kindle","Hodetelefoner eller AirPods","Nakkepute til flyet","Toalettsaker","Lesebriller","Snus","Nesespray","Ørepropper","Skrivesaker og kryssord","Sudoku?","Quizbok?","Kortstokk","Andre spill","Høyttaler","Solbriller","Drikkeflaske","Førerkort","Internasjonalt førerkort","iPad?"]}
 ]
 };
 
@@ -1261,7 +1277,7 @@ const WDL=["søndag","mandag","tirsdag","onsdag","torsdag","fredag","lørdag"];
 function dp(iso){const[y,m,d]=iso.split("-").map(Number);const w=new Date(Date.UTC(y,m-1,d)).getUTCDay();return{d,wd:WD[w],wdl:WDL[w]};}
 const cvar=b=>`var(${DATA.bases[b].c})`;
 
-const VIEWS=["oversikt","dag","kart","bo","reise","innenlands","bagasje","steder"];
+const VIEWS=["oversikt","dag","kart","bo","reise","innenlands","bagasje","pakkeliste","steder"];
 const state={person:store.get("person","alle"),view:"oversikt",day:null};
 if(state.person!=="alle"&&!DATA.people.includes(state.person))state.person="alle";
 
@@ -1374,6 +1390,14 @@ function renderOverview(){
   // budget
   const bu=DATA.budget,showExt=state.person!=="Torgeir";
   $("#budget").innerHTML=`<table><thead><tr><th>Post</th><th>Grunnlag</th><th style="text-align:right">kr / pers.</th></tr></thead><tbody>${bu.rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="muted">${esc(r[1])}</td><td class="num" style="text-align:right">${esc(r[2])}</td></tr>`).join("")}<tr><td><b>Sum hovedplan</b></td><td class="muted">Uten langdistanse, mat og aktiviteter</td><td class="num" style="text-align:right"><b>${esc(bu.sum)}</b></td></tr>${showExt?`<tr><td>Forlengelse <span class="muted">(3 pers.)</span></td><td class="muted">${esc(bu.extNote)}</td><td class="num" style="text-align:right">${esc(bu.ext)}</td></tr>`:""}</tbody></table>`;
+}
+/* ---------- pakkeliste ---------- */
+function renderPack(){
+  const done=store.get("pakk",{}),el=$("#pack");
+  el.innerHTML=DATA.pack.map(g=>`<div><div class="sec-h"><h2>${esc(g.name)}</h2><span class="aside"></span></div><div class="todo">${g.items.map(t=>`<label><input type="checkbox" data-id="${esc(t)}"${done[t]?" checked":""}><span>${esc(t.replace(/\?$/,""))}</span>${t.endsWith("?")?'<span class="when">kanskje</span>':""}</label>`).join("")}</div></div>`).join("");
+  const count=g=>{$(".aside",g).textContent=`${$$("input:checked",g).length} av ${$$("input",g).length}`;};
+  Array.from(el.children).forEach(count);
+  $$("input",el).forEach(i=>i.onchange=()=>{const d=store.get("pakk",{});d[i.dataset.id]=i.checked;store.set("pakk",d);count(i.closest("#pack>div"));});
 }
 function fmtMin(m,approx){const h=Math.floor(m/60),r=m%60;return (approx?"~":"")+(h?`${h} t`:"")+(h&&r?" ":"")+(r?`${r} m`:"");}
 
@@ -1546,7 +1570,7 @@ const MapView={
 function boot(){
   $$(".tab").forEach(t=>t.onclick=()=>show(t.dataset.view,true));
   $$("[data-goto]").forEach(a=>a.addEventListener("click",e=>{const v=a.dataset.goto;if(!v)return;e.preventDefault();if(v.startsWith("dag-"))openDay("2027-01-"+v.slice(4).padStart(2,"0"));else{show(v,true);window.scrollTo({top:$(".tabbar").offsetTop,behavior:"smooth"});}}));
-  renderWho();renderCount();renderOverview();
+  renderWho();renderCount();renderOverview();renderPack();
   fromHash();
   window.addEventListener("hashchange",fromHash);
   setInterval(renderCount,60000);
